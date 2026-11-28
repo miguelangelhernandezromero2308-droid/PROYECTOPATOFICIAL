@@ -173,6 +173,7 @@ backend/
     main.py
   Evidencias-Pruebas/
     reporte_pytest.html
+    resultados.txt
     test_CP_01_01 .png
     test_CP_01_02.png
     test_CP_02_01.png
@@ -199,13 +200,35 @@ backend/
     test_CP_23_02.png
     test_CP_24_01.png
     test_CP_24_02.png
+    test_CP_30_03.png
+    test_CP_31_01.png
+    test_CP_31_02.png
+    test_CP_31_03.png
     test_CP_32_01.png
     test_CP_32_02.png
     test_CP_32_03.png
+    test_CP_33_01.png
+    test_CP_33_02.png
+    test_CP_33_03.png
+    test_CP_34_01.png
+    test_CP_34_02.png
+    test_CP_34_03.png
     test_CP_35_01.png
     test_CP_35_02.png
     test_CP_35_03.png
+    test_CP_36_01.png
     test_CP_36_02.png
+    test_CP_37_01.png
+    test_CP_37_02.png
+    test_CP_38_01.png
+    test_CP_38_02.png
+    test_CP_39_01.png
+    test_CP_39_02.png
+    test_CP_40_01.png
+    test_CP_40_02.png
+    test_CP_41_01.png
+    test_CP_41_02.png
+    test_CP_42_01.png
     test_CP_RNF_01.png
     test_CP_RNF_02_P1.png
     test_CP_RNF_02_P2.png
@@ -215,6 +238,7 @@ backend/
     locustfile.py
     test_pat.py
   crear_usuarios_prueba.py
+  Procfile
   requirements.txt
   test_pat.db
 frontend/
@@ -4430,7 +4454,7 @@ class User(SQLModel, table=True):
 
     token_expiracion: Optional[datetime] = None
 
-    created_at: Optional[datetime] = None
+    created_at: Optional[datetime] = Field(default_factory=datetime.utcnow)
 
 
 # ======================================================
@@ -4682,7 +4706,7 @@ class PlanViaje(SQLModel, table=True):
     fecha_fin: date
     costo_total_estimado: Decimal = Field(default=Decimal("0.00"), max_digits=10, decimal_places=2)
     estado: str = Field(default="DESEO")
-    created_at: Optional[datetime] = None
+    created_at: Optional[datetime] = Field(default_factory=datetime.utcnow)
     id_usu: int
     id_ubicacion_origen: Optional[int] = None   
     id_ubicacion_destino: Optional[int] = None  
@@ -5081,7 +5105,7 @@ class Servicio(SQLModel, table=True):
     disponibilidad: bool = Field(default=True)
     activo: bool = Field(default=True)
     fecha_creacion: Optional[datetime] = None
-    updated_at: Optional[datetime] = None
+    updated_at: Optional[datetime] = Field(default_factory=datetime.utcnow)
 
 # 2. TABLA HIJA (Los Espacios / Habitaciones)
 class ServicioHospedaje(SQLModel, table=True):
@@ -7654,6 +7678,75 @@ module.exports = {
 </html>
 </file>
 
+<file path="backend/Evidencias-Pruebas/resultados.txt">
+============================= test session starts =============================
+platform win32 -- Python 3.12.0, pytest-9.2.0, pluggy-1.7.0 -- C:\proyectos\PROYECTOPAT\backend\.venv\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.12.0', 'Platform': 'Windows-11-10.0.26200-SP0', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'anyio': '4.15.1', 'html': '4.2.0', 'metadata': '3.1.1'}}
+rootdir: C:\proyectos\PROYECTOPAT\backend
+plugins: anyio-4.15.1, html-4.2.0, metadata-3.1.1
+collecting ... collected 35 items
+
+tests/test_pat.py::test_CP_01_01_registro_con_datos_validos FAILED       [  2%]
+tests/test_pat.py::test_CP_01_02_registro_con_correo_invalido PASSED     [  5%]
+tests/test_pat.py::test_CP_02_01_login_correcto PASSED                   [  8%]
+tests/test_pat.py::test_CP_02_02_login_con_campos_invalidos PASSED       [ 11%]
+tests/test_pat.py::test_CP_02_03_login_con_contrasena_incorrecta PASSED  [ 14%]
+tests/test_pat.py::test_CP_03_02_ruta_protegida_sin_token PASSED         [ 17%]
+tests/test_pat.py::test_CP_04_01_recuperar_clave_mensaje_generico PASSED [ 20%]
+tests/test_pat.py::test_CP_04_02_cambiar_clave_con_enlace_valido PASSED  [ 22%]
+tests/test_pat.py::test_CP_04_03_enlace_vencido PASSED                   [ 25%]
+tests/test_pat.py::test_CP_06_02_cuenta_desactivada_no_entra FAILED      [ 28%]
+tests/test_pat.py::test_CP_14_02_plan_sin_destino PASSED                 [ 31%]
+tests/test_pat.py::test_CP_22_01_guardar_plan_de_viaje PASSED            [ 34%]
+tests/test_pat.py::test_CP_22_02_plan_sin_nombre FAILED                  [ 37%]
+tests/test_pat.py::test_CP_17_01_costo_transporte_propio PASSED          [ 40%]
+tests/test_pat.py::test_CP_17_02_recalcula_en_menos_de_2_segundos PASSED [ 42%]
+tests/test_pat.py::test_CP_19_01_costo_hospedaje_por_noches PASSED       [ 45%]
+tests/test_pat.py::test_CP_19_02_cambiar_noches_recalcula PASSED         [ 48%]
+tests/test_pat.py::test_CP_20_01_total_es_la_suma_de_los_servicios PASSED [ 51%]
+tests/test_pat.py::test_CP_20_03_quitar_servicio_recalcula_total PASSED  [ 54%]
+tests/test_pat.py::test_CP_21_01_calificar_con_estrellas PASSED          [ 57%]
+tests/test_pat.py::test_CP_21_02_calificar_dos_veces_actualiza PASSED    [ 60%]
+tests/test_pat.py::test_CP_21_03_calificar_sin_sesion PASSED             [ 62%]
+tests/test_pat.py::test_CP_23_01_publicar_resena PASSED                  [ 65%]
+tests/test_pat.py::test_CP_23_02_resena_demasiado_corta FAILED           [ 68%]
+tests/test_pat.py::test_CP_24_01_promedio_de_calificaciones PASSED       [ 71%]
+tests/test_pat.py::test_CP_24_02_destino_sin_calificaciones PASSED       [ 74%]
+tests/test_pat.py::test_CP_32_01_crear_hospedaje PASSED                  [ 77%]
+tests/test_pat.py::test_CP_32_02_actualizar_hospedaje PASSED             [ 80%]
+tests/test_pat.py::test_CP_32_03_eliminar_hospedaje PASSED               [ 82%]
+tests/test_pat.py::test_CP_36_02_registrar_servicio_con_datos_faltantes PASSED [ 85%]
+tests/test_pat.py::test_CP_35_01_aprobar_solicitud_cambia_el_rol FAILED  [ 88%]
+tests/test_pat.py::test_CP_35_02_proveedor_aprobado_accede_a_funciones_de_proveedor PASSED [ 91%]
+tests/test_pat.py::test_CP_35_03_solicitud_rechazada_mantiene_el_rol PASSED [ 94%]
+tests/test_pat.py::test_RNF_07_turista_no_puede_crear_hospedaje PASSED   [ 97%]
+tests/test_pat.py::test_RNF_07_turista_no_puede_revisar_solicitudes PASSED [100%]
+
+================================== FAILURES ===================================
+E   assert True is False
+C:\proyectos\PROYECTOPAT\backend\tests\test_pat.py:29: assert True is False
+E   AssertionError: assert 'desactiv' in 'correo o contrase±a incorrectos.'
+     +  where 'correo o contrase±a incorrectos.' = <built-in method lower of str object at 0x000001DF357AB510>()
+     +    where <built-in method lower of str object at 0x000001DF357AB510> = 'Correo o contrase±a incorrectos.'.lower
+C:\proyectos\PROYECTOPAT\backend\tests\test_pat.py:112: AssertionError: assert 'desactiv' in 'correo o contrase±a incorrectos.'
+E   assert 200 in (400, 422)
+     +  where 200 = <Response [200 OK]>.status_code
+C:\proyectos\PROYECTOPAT\backend\tests\test_pat.py:150: assert 200 in (400, 422)
+E   assert 201 == 400
+     +  where 201 = <Response [201 Created]>.status_code
+C:\proyectos\PROYECTOPAT\backend\tests\test_pat.py:287: assert 201 == 400
+E   KeyError: 'id_rol'
+C:\proyectos\PROYECTOPAT\backend\tests\test_pat.py:378: KeyError: 'id_rol'
+=========================== short test summary info ===========================
+FAILED tests/test_pat.py::test_CP_01_01_registro_con_datos_validos - assert T...
+FAILED tests/test_pat.py::test_CP_06_02_cuenta_desactivada_no_entra - Asserti...
+FAILED tests/test_pat.py::test_CP_22_02_plan_sin_nombre - assert 200 in (400,...
+FAILED tests/test_pat.py::test_CP_23_02_resena_demasiado_corta - assert 201 =...
+FAILED tests/test_pat.py::test_CP_35_01_aprobar_solicitud_cambia_el_rol - Key...
+============ 5 failed, 30 passed, 69 warnings in 83.85s (0:01:23) =============
+</file>
+
 <file path="backend/tests/conftest.py">
 """
 Preparación de las pruebas de PAT.
@@ -8322,10 +8415,15 @@ if __name__ == "__main__":
     print("Listo.")
 </file>
 
+<file path="backend/Procfile">
+web: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+</file>
+
 <file path="backend/requirements.txt">
 fastapi
 uvicorn[standard]
-sqlmodel
+sqlmodel==0.0.42
+SQLAlchemy==2.0.52
 pymysql
 pydantic-settings
 python-jose[cryptography]
@@ -10812,7 +10910,7 @@ p { color: #64748b; font-size: 14px; margin-bottom: 24px; }
 </file>
 
 <file path="frontend/js/menu_admin/menu_admin.js">
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://proyectopatoficial-production.up.railway.app";
 
 const NOMBRES_ROL = {
     1: "Viajero",
@@ -11844,7 +11942,7 @@ async function resolverUbicacionTexto(texto) {
 </file>
 
 <file path="frontend/js/menu_proveedor/menu_proveedor.js">
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://proyectopatoficial-production.up.railway.app";
 const token = localStorage.getItem("token");
 const userRole = Number(localStorage.getItem("userRole"));
 
@@ -12954,7 +13052,7 @@ function cerrarModal(idModal) {
 </file>
 
 <file path="frontend/js/menu_usuario/menu_usuario.js">
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://proyectopatoficial-production.up.railway.app";
 const token = localStorage.getItem("token");
 
 let todosLosServicios = [];
@@ -13399,7 +13497,7 @@ function cerrarSesion() {
 </file>
 
 <file path="frontend/js/crear_plan.js">
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://proyectopatoficial-production.up.railway.app";
 let token = localStorage.getItem("token");
 let ubicacionesList = []; 
 let todosLosServicios = [];
@@ -13857,7 +13955,7 @@ function elegirAlternativa(tipo, i) {
 // ==========================================
 // CONFIGURACIÓN API
 // ==========================================
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://proyectopatoficial-production.up.railway.app";
 
 // ==========================================
 // DECODIFICAR JWT
@@ -13949,7 +14047,7 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 </file>
 
 <file path="frontend/js/pagos.js">
-const API_BASE = "http://127.0.0.1:8000/pagos";
+const API_BASE = "https://proyectopatoficial-production.up.railway.app/pagos";
 const token = localStorage.getItem("token");
 let metodoSeleccionado = 1; // 1: Tarjeta, 2: PSE, 3: Billetera (ids de la tabla metodo_pago)
 let totalPlan = 0;
@@ -14328,7 +14426,7 @@ function inyectarModalesSiFaltan() {
 // CONFIGURACIÓN API
 // ==========================================
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://proyectopatoficial-production.up.railway.app";
 
 
 // ==========================================
@@ -14472,7 +14570,7 @@ document
 </file>
 
 <file path="frontend/js/ver_planes.js">
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://proyectopatoficial-production.up.railway.app";
 const token = localStorage.getItem("token");
 let planesGlobal = [];
 
@@ -16636,7 +16734,7 @@ async function inicializarMapasDePlanes(planes) {
 
     <!-- SCRIPT DE LÓGICA -->
     <script>
-        const API_URL = "http://127.0.0.1:8000";
+        const API_URL = "https://proyectopatoficial-production.up.railway.app";
         const token = localStorage.getItem("token");
         let todosLosServicios = [];
         let categoriaActiva = "TODOS";
@@ -17208,20 +17306,20 @@ async function inicializarMapasDePlanes(planes) {
                 <form id="formTarjeta">
                     <div class="form-group">
                         <label>Titular de la Tarjeta</label>
-                        <input type="text" id="tarjetaTitular" placeholder="Ej: Paula Deffas" required value="Paula Deffas">
+                        <input type="text" id="tarjetaTitular" placeholder="Ej: Johan Rojas" required>
                     </div>
                     <div class="form-group">
                         <label>Número de Tarjeta</label>
-                        <input type="text" id="tarjetaNumero" placeholder="4532 •••• •••• ••••" maxlength="19" required value="4532 8901 2345 6789">
+                        <input type="text" id="tarjetaNumero" placeholder="4532 •••• •••• ••••" maxlength="19" required>
                     </div>
                     <div class="row-2">
                         <div class="form-group">
                             <label>Vencimiento (MM/AA)</label>
-                            <input type="text" id="tarjetaVenc" placeholder="12/28" maxlength="5" required value="10/28">
+                            <input type="text" id="tarjetaVenc" placeholder="12/28" maxlength="5" required>
                         </div>
                         <div class="form-group">
                             <label>CVC / CVV</label>
-                            <input type="password" id="tarjetaCvc" placeholder="•••" maxlength="4" required value="892">
+                            <input type="password" id="tarjetaCvc" placeholder="•••" maxlength="4" required>
                         </div>
                     </div>
                 </form>
@@ -17247,7 +17345,7 @@ async function inicializarMapasDePlanes(planes) {
                     </div>
                     <div class="form-group">
                         <label>Número de Identificación (Cédula)</label>
-                        <input type="text" id="pseDoc" placeholder="1020304050" value="1025889341">
+                        <input type="text" id="pseDoc" placeholder="1020304050" required>
                     </div>
                 </form>
 
@@ -17262,7 +17360,7 @@ async function inicializarMapasDePlanes(planes) {
                     </div>
                     <div class="form-group">
                         <label>Número de Celular</label>
-                        <input type="tel" id="nequiCel" placeholder="300 123 4567" maxlength="10" value="3124567890">
+                        <input type="tel" id="nequiCel" placeholder="300 123 4567" maxlength="10" required>
                     </div>
                     <p class="helper-text">
                         📱 Te enviaremos una notificación a tu celular para aprobar la transferencia en tu App.
@@ -17503,7 +17601,7 @@ async function inicializarMapasDePlanes(planes) {
     </div>
 
     <script>
-        const API_URL = "http://127.0.0.1:8000";
+        const API_URL = "https://proyectopatoficial-production.up.railway.app";
         const token = localStorage.getItem("token");
 
         document.getElementById("formProveedor").addEventListener("submit", async (e) => {
@@ -18060,7 +18158,7 @@ async function inicializarMapasDePlanes(planes) {
 
 <script>
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://proyectopatoficial-production.up.railway.app";
 
 
 // ==========================================
@@ -18311,7 +18409,7 @@ document
 
 <script>
 
-const API_URL = "http://127.0.0.1:8000";
+const API_URL = "https://proyectopatoficial-production.up.railway.app";
 
 
 document

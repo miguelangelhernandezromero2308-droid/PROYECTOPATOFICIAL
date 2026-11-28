@@ -1,0 +1,10 @@
+[flake8]
+max-line-length = 120
+exclude = .venv,venv,__pycache__,htmlcov,.git,Evidencias-Pruebas
+per-file-ignores =
+    app/layers/models/__init__.py:F401
+    tests/conftest.py:E402
+    app/main.py:E402
+# E711/E712: en SQLModel/SQLAlchemy "Modelo.campo == True" / "== None" es la sintaxis
+# necesaria para generar el SQL (con "is True" la consulta se rompe). Es un caso justificado.
+extend-ignore = E711,E712,W503

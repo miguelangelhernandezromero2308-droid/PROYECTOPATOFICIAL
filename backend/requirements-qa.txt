@@ -1,0 +1,10 @@
+# Herramientas de auditoría de calidad (Taller 6) - instalar dentro del entorno virtual
+pytest
+pytest-cov
+pytest-html
+httpx
+flake8
+radon
+ruff
+locust
+bandit
