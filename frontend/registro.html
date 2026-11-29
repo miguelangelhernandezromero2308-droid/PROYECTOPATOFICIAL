@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Formulario de Registro</title>
   <link rel="stylesheet" href="css/styles_registro.css">
+  <link rel="stylesheet" href="css/styles_legal.css">
   <link rel="icon" type="image/png" href="./img/Designer_icon.png">
 </head>
 <body>
@@ -31,6 +32,15 @@
         <input type="password" id="confirmPassword" placeholder=" " required>
         <span>Confirmar contraseña</span>
       </div>
+      <label class="terms-check">
+        <input type="checkbox" id="aceptaTerminos" required>
+        <span>
+          He leído y acepto los
+          <a href="terminos.html" target="_blank" rel="noopener">Términos y condiciones</a>
+          y la
+          <a href="privacidad.html" target="_blank" rel="noopener">Política de tratamiento de datos personales</a>.
+        </span>
+      </label>
       <button type="submit" class="submit-btn">Registrarse</button>
     </form>
 
@@ -50,6 +60,12 @@
       Login con Google
     </button>
   </div>
+
+  <footer class="legal-footer">
+    <a href="terminos.html">Términos y condiciones</a> |
+    <a href="privacidad.html">Política de tratamiento de datos personales</a><br>
+    © 2026 PAT - Plataforma de Administración Turística
+  </footer>
 
   <script src="js/registro.js"></script>
 </body>

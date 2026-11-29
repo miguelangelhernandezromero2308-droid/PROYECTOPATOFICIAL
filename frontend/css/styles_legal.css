@@ -1,0 +1,183 @@
+/* ==========================================================
+   Estilos del pie de página legal y de las páginas legales
+   (terminos.html / privacidad.html). Archivo independiente:
+   no modifica los estilos existentes de las demás páginas.
+   ========================================================== */
+
+/* Deja espacio para el pie fijo y deja crecer la página si el formulario es alto
+   (evita que el pie tape botones y que el formulario se corte arriba). */
+body {
+    height: auto;
+    min-height: 100vh;
+    padding: 20px 0 90px;
+}
+
+/* ---- Pie de página fijo (login y registro) ---- */
+.legal-footer {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 10px 16px;
+    background: rgba(13, 13, 13, 0.92);
+    border-top: 1px solid rgba(0, 255, 255, 0.25);
+    color: rgba(255, 255, 255, 0.7);
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.6;
+    z-index: 10;
+}
+
+.legal-footer a {
+    color: #00ffff;
+    text-decoration: none;
+    margin: 0 6px;
+}
+
+.legal-footer a:hover {
+    text-decoration: underline;
+}
+
+/* ---- Casilla de aceptación en el registro ---- */
+.terms-check {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 10px 0 5px;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    text-align: left;
+    line-height: 1.4;
+}
+
+.terms-check input {
+    margin-top: 2px;
+    accent-color: #00ffff;
+    flex-shrink: 0;
+}
+
+.terms-check a {
+    color: #00ffff;
+}
+
+/* ---- Páginas legales ---- */
+body.legal-page {
+    display: block;
+    height: auto;
+    min-height: 100vh;
+    padding: 0;
+    background: #0d0d0d;
+    color: #e5e7eb;
+    font-family: 'Arial', sans-serif;
+    line-height: 1.7;
+}
+
+.legal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 14px 24px;
+    background: #0c4a6e;
+    color: #fff;
+}
+
+.legal-header .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 20px;
+}
+
+.legal-header .brand img {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
+.legal-header nav a {
+    color: #fff;
+    margin-left: 16px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.legal-header nav a:hover {
+    text-decoration: underline;
+}
+
+.legal-content {
+    max-width: 860px;
+    margin: 30px auto;
+    padding: 30px 28px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.2);
+}
+
+.legal-content h1 {
+    color: #fff;
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+.legal-content h2 {
+    color: #00ffff;
+    font-size: 19px;
+    margin: 28px 0 8px;
+    text-align: left;
+}
+
+.legal-content p,
+.legal-content li {
+    font-size: 15px;
+    color: #d1d5db;
+}
+
+.legal-content ul {
+    margin: 8px 0 8px 22px;
+}
+
+.legal-content .updated {
+    color: #9ca3af;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+.legal-content .note {
+    margin-top: 24px;
+    padding: 12px 14px;
+    border-left: 4px solid #00ff80;
+    background: rgba(0, 255, 128, 0.08);
+    font-size: 14px;
+}
+
+.legal-content a {
+    color: #00ffff;
+}
+
+.legal-content .back {
+    display: inline-block;
+    margin-top: 24px;
+    padding: 10px 22px;
+    border-radius: 25px;
+    background: linear-gradient(90deg, #00ffff, #00ff80);
+    color: #000;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.legal-page .legal-footer {
+    position: static;
+    margin-top: 30px;
+}
+
+@media (max-width: 600px) {
+    .legal-header { flex-direction: column; }
+    .legal-header nav a { margin: 0 8px; }
+    .legal-content { margin: 16px 12px; padding: 20px 16px; }
+}

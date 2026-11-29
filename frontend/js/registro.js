@@ -60,6 +60,17 @@ document
         }
 
 
+        if (!document.getElementById("aceptaTerminos").checked) {
+
+            alert(
+                "Debes aceptar los Términos y condiciones y la " +
+                "Política de tratamiento de datos personales."
+            );
+
+            return;
+        }
+
+
         if (password !== confirmPassword) {
 
             alert(
