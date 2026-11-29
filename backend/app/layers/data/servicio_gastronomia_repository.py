@@ -3,6 +3,7 @@ from sqlmodel import Session, select
 from app.layers.models.servicio import Servicio
 from app.layers.models.servicio_gastronomia import ServicioGastronomia
 
+
 class ServicioGastronomiaRepository:
     @staticmethod
     def crear_restaurante_base(db: Session, servicio: Servicio) -> Servicio:
@@ -21,9 +22,7 @@ class ServicioGastronomiaRepository:
     @staticmethod
     def obtener_restaurantes_por_proveedor(db: Session, id_prov: int) -> List[Servicio]:
         return db.exec(
-            select(Servicio).where(
-                Servicio.id_tp_serv == 2, Servicio.id_prov == id_prov, Servicio.activo == True
-            )
+            select(Servicio).where(Servicio.id_tp_serv == 2, Servicio.id_prov == id_prov, Servicio.activo == True)
         ).all()
 
     @staticmethod

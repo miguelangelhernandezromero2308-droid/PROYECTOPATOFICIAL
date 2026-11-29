@@ -12,10 +12,7 @@ router = APIRouter(prefix="/proveedor/reservas", tags=["Flujo del Proveedor - Re
 
 
 @router.get("/", dependencies=[Depends(require_role(3))])
-def listar_mis_reservas(
-    db: Session = Depends(get_session),
-    usuario: User = Depends(get_current_user)
-):
+def listar_mis_reservas(db: Session = Depends(get_session), usuario: User = Depends(get_current_user)):
     return ReservaProveedorService.listar_mis_reservas(db, usuario)
 
 
@@ -24,6 +21,6 @@ def actualizar_estado_reserva(
     id_plan_viaje: int,
     data: EstadoReservaUpdate,
     db: Session = Depends(get_session),
-    usuario: User = Depends(get_current_user)
+    usuario: User = Depends(get_current_user),
 ):
     return ReservaProveedorService.actualizar_estado_reserva(db, id_plan_viaje, data, usuario)

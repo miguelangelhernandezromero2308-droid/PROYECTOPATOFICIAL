@@ -3,6 +3,7 @@ from sqlmodel import Session, select
 from app.layers.models.condicion import Condiciones
 from app.layers.data.base_repository import BaseRepository
 
+
 class CondicionRepository:
     @staticmethod
     def obtener_todas(db: Session) -> List[Condiciones]:

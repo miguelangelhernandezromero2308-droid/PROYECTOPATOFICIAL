@@ -11,37 +11,37 @@ class EstadoReservaUpdate(SQLModel):
 
 
 class ReservaProveedorService:
-
     @staticmethod
     def listar_mis_reservas(db: Session, usuario: User):
         proveedor = db.exec(select(Proveedor).where(Proveedor.id_usu == usuario.id_usu)).first()
         if not proveedor:
             raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="No tienes un perfil de proveedor registrado."
+                status_code=status.HTTP_403_FORBIDDEN, detail="No tienes un perfil de proveedor registrado."
             )
 
         filas = ReservaProveedorRepository.listar_reservas_por_proveedor(db, proveedor.id_prov)
         resultado = []
 
         for det, servicio, plan, cliente in filas:
-            resultado.append({
-                "id_det_plan": det.id_det_plan,
-                "id_plan_viaje": plan.id_plan_viaje,
-                "codigo_plan": f"PLAN-{plan.id_plan_viaje:04d}",
-                "nombre_plan": plan.nombre_plan,
-                "estado": plan.estado,
-                "id_servicio": servicio.id_servicio,
-                "servicio_nombre": servicio.nombre,
-                "tipo_item": det.tipo_item,
-                "cantidad": det.cantidad,
-                "fecha_servicio": det.fecha_servicio.isoformat(),
-                "subtotal_calculado": float(det.subtotal_calculado),
-                "tiempo_estimado_min": det.tiempo_estimado_min,
-                "observaciones": det.observaciones,
-                "cliente_nombre": f"{cliente.nombre} {cliente.apellido}".strip(),
-                "cliente_email": cliente.email,
-            })
+            resultado.append(
+                {
+                    "id_det_plan": det.id_det_plan,
+                    "id_plan_viaje": plan.id_plan_viaje,
+                    "codigo_plan": f"PLAN-{plan.id_plan_viaje:04d}",
+                    "nombre_plan": plan.nombre_plan,
+                    "estado": plan.estado,
+                    "id_servicio": servicio.id_servicio,
+                    "servicio_nombre": servicio.nombre,
+                    "tipo_item": det.tipo_item,
+                    "cantidad": det.cantidad,
+                    "fecha_servicio": det.fecha_servicio.isoformat(),
+                    "subtotal_calculado": float(det.subtotal_calculado),
+                    "tiempo_estimado_min": det.tiempo_estimado_min,
+                    "observaciones": det.observaciones,
+                    "cliente_nombre": f"{cliente.nombre} {cliente.apellido}".strip(),
+                    "cliente_email": cliente.email,
+                }
+            )
 
         return resultado
 
@@ -51,8 +51,7 @@ class ReservaProveedorService:
         nuevo_estado = data.estado.strip().upper()
         if nuevo_estado not in estados_validos:
             raise HTTPException(
-                status_code=status.HTTP_400_BAD_REQUEST,
-                detail="El estado debe ser RESERVADO, FINALIZADO o CANCELADO."
+                status_code=status.HTTP_400_BAD_REQUEST, detail="El estado debe ser RESERVADO, FINALIZADO o CANCELADO."
             )
 
         proveedor = db.exec(select(Proveedor).where(Proveedor.id_usu == usuario.id_usu)).first()

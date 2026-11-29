@@ -36,9 +36,7 @@ class ResenaRepository:
 
     @staticmethod
     def obtener_por_usuario_servicio(db: Session, id_usu: int, id_servicio: int) -> Optional[Resena]:
-        return db.exec(
-            select(Resena).where(Resena.id_usu == id_usu, Resena.id_servicio == id_servicio)
-        ).first()
+        return db.exec(select(Resena).where(Resena.id_usu == id_usu, Resena.id_servicio == id_servicio)).first()
 
     @staticmethod
     def guardar(db: Session, resena: Resena) -> Resena:

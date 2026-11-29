@@ -1,6 +1,7 @@
 from typing import Optional
 from sqlmodel import Field, SQLModel
 
+
 class ServicioImagen(SQLModel, table=True):
     __tablename__ = "servicio_imagen"
     id_img: Optional[int] = Field(default=None, primary_key=True)

@@ -2,6 +2,7 @@ from typing import List
 from sqlmodel import Session, select
 from app.layers.models.servicio_imagen import ServicioImagen
 
+
 class ServicioImagenRepository:
     @staticmethod
     def crear(db: Session, imagen: ServicioImagen) -> ServicioImagen:

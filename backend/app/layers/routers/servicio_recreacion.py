@@ -8,17 +8,26 @@ from app.layers.business.servicio_recreacion_service import ServicioRecreacionSe
 
 router = APIRouter(prefix="/servicios/recreacion", tags=["Oferta Turística - Recreación"])
 
+
 @router.post("/", dependencies=[Depends(require_role(2, 3))])
 def crear(data: RecreacionCreate, db: Session = Depends(get_session), usuario: User = Depends(get_current_user)):
     return ServicioRecreacionService.crear(db, data, usuario)
+
 
 @router.get("/")
 def listar(db: Session = Depends(get_session)):
     return ServicioRecreacionService.listar(db)
 
+
 @router.put("/{id_servicio}", dependencies=[Depends(require_role(2, 3))])
-def actualizar(id_servicio: int, data: RecreacionUpdate, db: Session = Depends(get_session), usuario: User = Depends(get_current_user)):
+def actualizar(
+    id_servicio: int,
+    data: RecreacionUpdate,
+    db: Session = Depends(get_session),
+    usuario: User = Depends(get_current_user),
+):
     return ServicioRecreacionService.actualizar(db, id_servicio, data, usuario)
+
 
 @router.delete("/{id_servicio}", dependencies=[Depends(require_role(2, 3))])
 def eliminar(id_servicio: int, db: Session = Depends(get_session), usuario: User = Depends(get_current_user)):

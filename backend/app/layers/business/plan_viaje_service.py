@@ -2,7 +2,14 @@ from fastapi import HTTPException
 from sqlmodel import Session
 from decimal import Decimal
 from app.layers.data.plan_viaje_repository import PlanViajeRepository
-from app.layers.models.plan_viaje import PlanViaje, DetPlanViaje, PlanViajeCreate, ItemViajeCreate, PlanViajeUpdate, ItemViajeUpdate
+from app.layers.models.plan_viaje import (
+    PlanViaje,
+    DetPlanViaje,
+    PlanViajeCreate,
+    ItemViajeCreate,
+    PlanViajeUpdate,
+    ItemViajeUpdate,
+)
 from app.layers.models.auth import User
 from app.layers.models.ubicacion import Ubicacion
 from app.layers.models.servicio import ServicioHospedaje
@@ -13,20 +20,25 @@ from app.layers.models.servicio_recreacion import ServicioRecreacion
 from app.core.travel import calcular_distancia_km, calcular_tiempo
 from app.layers.models.servicio_guia import ServicioGuia
 
+
 class PlanViajeService:
     @staticmethod
     def crear_plan(db: Session, data: PlanViajeCreate, usuario: User):
+        if not data.nombre_plan or not data.nombre_plan.strip():
+            raise HTTPException(400, "El nombre del viaje es obligatorio.")
         if data.fecha_inicio < date.today():
-            raise HTTPException(400, "La fecha de inicio no puede ser una fecha que ya pasó. Elige una fecha de hoy en adelante.")
+            raise HTTPException(
+                400, "La fecha de inicio no puede ser una fecha que ya pasó. Elige una fecha de hoy en adelante."
+            )
         if data.fecha_inicio > data.fecha_fin:
             raise HTTPException(400, "La fecha de inicio no puede ser posterior a la fecha de fin.")
         nuevo_plan = PlanViaje(
-            nombre_plan=data.nombre_plan, 
-            fecha_inicio=data.fecha_inicio, 
-            fecha_fin=data.fecha_fin, 
+            nombre_plan=data.nombre_plan.strip(),
+            fecha_inicio=data.fecha_inicio,
+            fecha_fin=data.fecha_fin,
             id_usu=usuario.id_usu,
             id_ubicacion_origen=data.id_ubicacion_origen,
-            id_ubicacion_destino=data.id_ubicacion_destino
+            id_ubicacion_destino=data.id_ubicacion_destino,
         )
         plan = PlanViajeRepository.crear_plan(db, nuevo_plan)
         return {"mensaje": "Plan de viaje creado", "id_plan_viaje": plan.id_plan_viaje}
@@ -45,7 +57,7 @@ class PlanViajeService:
                 raise HTTPException(
                     400,
                     "Este plan de viaje ya tiene un transporte registrado. "
-                    "Solo puedes tener un transporte por plan. Elimínalo si deseas agregar otro."
+                    "Solo puedes tener un transporte por plan. Elimínalo si deseas agregar otro.",
                 )
 
         costo_unitario = Decimal("0.00")
@@ -53,9 +65,13 @@ class PlanViajeService:
         id_ori_final = None
         id_des_final = None
 
-        if data.tipo_item == 'TRANSPORTE_PROPIO':
+        if data.tipo_item == "TRANSPORTE_PROPIO":
             if not plan.id_ubicacion_origen or not plan.id_ubicacion_destino:
-                raise HTTPException(400, "El plan de viaje no tiene origen y destino definidos. Por favor, vuelve a crear el plan o edítalo desde Mis Viajes.")
+                raise HTTPException(
+                    400,
+                    "El plan de viaje no tiene origen y destino definidos. "
+                    "Por favor, vuelve a crear el plan o edítalo desde Mis Viajes.",
+                )
             origen = db.get(Ubicacion, plan.id_ubicacion_origen)
             destino = db.get(Ubicacion, plan.id_ubicacion_destino)
             distancia = calcular_distancia_km(origen.latitud, origen.longitud, destino.latitud, destino.longitud)
@@ -65,52 +81,62 @@ class PlanViajeService:
             id_ori_final = plan.id_ubicacion_origen
             id_des_final = plan.id_ubicacion_destino
 
-        elif data.tipo_item == 'HOSPEDAJE':
+        elif data.tipo_item == "HOSPEDAJE":
             hosp = db.get(ServicioHospedaje, data.id_item_especifico)
             costo_unitario = Decimal(str(hosp.vlr_noche))
-            
-        elif data.tipo_item == 'GASTRONOMIA':
+
+        elif data.tipo_item == "GASTRONOMIA":
             plato = db.get(ServicioGastronomia, data.id_item_especifico)
             costo_unitario = Decimal(str(plato.vlr_estimado))
-            
-        elif data.tipo_item == 'TRANSPORTE': 
+
+        elif data.tipo_item == "TRANSPORTE":
             ruta = db.get(ServicioTransporte, data.id_item_especifico)
             costo_unitario = Decimal(str(ruta.tarifa_base))
-            
+
             if ruta.id_origen and ruta.id_destino:
                 origen = db.get(Ubicacion, ruta.id_origen)
                 destino = db.get(Ubicacion, ruta.id_destino)
                 distancia = calcular_distancia_km(origen.latitud, origen.longitud, destino.latitud, destino.longitud)
                 tipo_vehiculo = ruta.tipo_vehiculo.lower()
-                velocidad = 800 if "avi" in tipo_vehiculo or "vuelo" in tipo_vehiculo or "airbus" in tipo_vehiculo else 60
-                
+                velocidad = (
+                    800 if "avi" in tipo_vehiculo or "vuelo" in tipo_vehiculo or "airbus" in tipo_vehiculo else 60
+                )
+
                 th = calcular_tiempo(distancia, velocidad_promedio=velocidad)
                 tiempo_minutos = int(th * 60) if th else 0
 
                 id_ori_final = ruta.id_origen
                 id_des_final = ruta.id_destino
-            
-        elif data.tipo_item in ['DESTINO_TURISTICO', 'RECREACION']:
+
+        elif data.tipo_item in ["DESTINO_TURISTICO", "RECREACION"]:
             rec = db.get(ServicioRecreacion, data.id_item_especifico)
-            if not rec: raise HTTPException(404, "Actividad no encontrada.")
+            if not rec:
+                raise HTTPException(404, "Actividad no encontrada.")
             costo_unitario = Decimal(str(rec.vlr_persona))
             tiempo_minutos = 180
 
-        elif data.tipo_item == 'GUIA':
+        elif data.tipo_item == "GUIA":
             guia = db.get(ServicioGuia, data.id_item_especifico)
-            if not guia: raise HTTPException(404, "Tour no encontrado.")
+            if not guia:
+                raise HTTPException(404, "Tour no encontrado.")
             costo_unitario = Decimal(str(guia.vlr_tour))
             tiempo_minutos = int(guia.duracion_horas * 60) if guia.duracion_horas else 180
-            
+
         subtotal = costo_unitario * Decimal(str(data.cantidad))
 
         nuevo_detalle = DetPlanViaje(
-            id_plan_viaje=id_plan, id_servicio=data.id_servicio, tipo_item=data.tipo_item,
+            id_plan_viaje=id_plan,
+            id_servicio=data.id_servicio,
+            tipo_item=data.tipo_item,
             id_item_especifico=data.id_item_especifico,
-            id_ubicacion_origen=id_ori_final, id_ubicacion_destino=id_des_final,
-            cantidad=data.cantidad, fecha_servicio=data.fecha_servicio,
-            costo_unitario_calculado=costo_unitario, subtotal_calculado=subtotal,
-            tiempo_estimado_min=tiempo_minutos, observaciones=data.observaciones
+            id_ubicacion_origen=id_ori_final,
+            id_ubicacion_destino=id_des_final,
+            cantidad=data.cantidad,
+            fecha_servicio=data.fecha_servicio,
+            costo_unitario_calculado=costo_unitario,
+            subtotal_calculado=subtotal,
+            tiempo_estimado_min=tiempo_minutos,
+            observaciones=data.observaciones,
         )
         PlanViajeRepository.agregar_detalle(db, nuevo_detalle)
 
@@ -118,7 +144,7 @@ class PlanViajeService:
         PlanViajeRepository.actualizar_plan(db, plan)
 
         return {"mensaje": f"{data.tipo_item} agregado", "subtotal": subtotal, "NUEVO_TOTAL": plan.costo_total_estimado}
-        
+
     @staticmethod
     def obtener_mis_planes(db: Session, usuario: User):
         planes = PlanViajeRepository.obtener_por_usuario(db, usuario.id_usu)
@@ -135,11 +161,18 @@ class PlanViajeService:
         plan = PlanViajeRepository.obtener_por_id(db, id_plan)
         if not plan or plan.id_usu != usuario.id_usu:
             raise HTTPException(404, "Plan de viaje no encontrado.")
-        if data.nombre_plan is not None: plan.nombre_plan = data.nombre_plan
-        if data.fecha_inicio is not None: plan.fecha_inicio = data.fecha_inicio
-        if data.fecha_fin is not None: plan.fecha_fin = data.fecha_fin
-        if data.id_ubicacion_origen is not None: plan.id_ubicacion_origen = data.id_ubicacion_origen   
-        if data.id_ubicacion_destino is not None: plan.id_ubicacion_destino = data.id_ubicacion_destino 
+        if data.nombre_plan is not None:
+            if not data.nombre_plan.strip():
+                raise HTTPException(400, "El nombre del viaje es obligatorio.")
+            plan.nombre_plan = data.nombre_plan.strip()
+        if data.fecha_inicio is not None:
+            plan.fecha_inicio = data.fecha_inicio
+        if data.fecha_fin is not None:
+            plan.fecha_fin = data.fecha_fin
+        if data.id_ubicacion_origen is not None:
+            plan.id_ubicacion_origen = data.id_ubicacion_origen
+        if data.id_ubicacion_destino is not None:
+            plan.id_ubicacion_destino = data.id_ubicacion_destino
         PlanViajeRepository.actualizar_plan(db, plan)
         return {"mensaje": "Plan actualizado correctamente."}
 
@@ -193,4 +226,8 @@ class PlanViajeService:
 
         PlanViajeRepository.actualizar_detalle(db, detalle)
         PlanViajeRepository.actualizar_plan(db, plan)
-        return {"mensaje": "Ítem actualizado.", "nuevo_subtotal": nuevo_subtotal, "NUEVO_TOTAL": plan.costo_total_estimado}
+        return {
+            "mensaje": "Ítem actualizado.",
+            "nuevo_subtotal": nuevo_subtotal,
+            "NUEVO_TOTAL": plan.costo_total_estimado,
+        }

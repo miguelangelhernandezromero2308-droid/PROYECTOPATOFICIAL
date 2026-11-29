@@ -2,6 +2,7 @@ from fastapi import HTTPException, status
 from sqlmodel import Session
 from app.layers.data.tp_turismo_repository import TpTurismoRepository
 
+
 class TpTurismoService:
     @staticmethod
     def obtener_todos(db: Session):
@@ -13,7 +14,6 @@ class TpTurismoService:
         if not resultado:
             # Aquí aplicamos la regla: Usar HTTPException en lugar de prints
             raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="El tipo de turismo especificado no existe."
+                status_code=status.HTTP_404_NOT_FOUND, detail="El tipo de turismo especificado no existe."
             )
         return resultado

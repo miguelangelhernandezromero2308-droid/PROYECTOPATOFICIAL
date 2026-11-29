@@ -1,5 +1,6 @@
-from sqlmodel import Session, select
+from sqlmodel import Session
 from app.layers.models.servicio_condicion import ServicioCondicion
+
 
 class ServicioCondicionRepository:
     @staticmethod

@@ -2,6 +2,7 @@ from typing import List, Optional
 from sqlmodel import Session, select
 from app.layers.models.tp_turismo import TpTurismo
 
+
 class TpTurismoRepository:
     @staticmethod
     def obtener_todos(db: Session) -> List[TpTurismo]:

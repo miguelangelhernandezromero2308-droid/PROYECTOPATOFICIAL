@@ -32,9 +32,6 @@ class Turista(HttpUser):
     def ver_restaurantes(self):
         self.client.get("/servicios/gastronomia/restaurantes", name="GET /servicios/gastronomia/restaurantes")
 
-    @task(1)
-    def ver_ciudades(self):
-        self.client.get("/ciudades/", name="GET /ciudades/")
 
 
 @events.test_stop.add_listener

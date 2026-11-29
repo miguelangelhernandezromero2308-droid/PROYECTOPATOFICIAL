@@ -6,14 +6,12 @@ from app.layers.models.proveedor import Proveedor
 
 
 class PagoProveedorService:
-
     @staticmethod
     def obtener_mis_pagos(db: Session, usuario: User):
         proveedor = db.exec(select(Proveedor).where(Proveedor.id_usu == usuario.id_usu)).first()
         if not proveedor:
             raise HTTPException(
-                status_code=status.HTTP_403_FORBIDDEN,
-                detail="No tienes un perfil de proveedor registrado."
+                status_code=status.HTTP_403_FORBIDDEN, detail="No tienes un perfil de proveedor registrado."
             )
 
         filas = PagoProveedorRepository.listar_por_proveedor(db, proveedor.id_prov)
@@ -37,20 +35,24 @@ class PagoProveedorService:
             else:
                 total_retenido += neto
 
-            pagos_lista.append({
-                "id_pago_prov": pago_prov.id_pago_prov,
-                "id_pago": pago_prov.id_pago,
-                "referencia_transaccion": pago.referencia_transaccion,
-                "id_plan_viaje": plan.id_plan_viaje,
-                "codigo_plan": f"PLAN-{plan.id_plan_viaje:04d}",
-                "nombre_plan": plan.nombre_plan,
-                "monto_subtotal": subtotal,
-                "comision_plataforma": comision,
-                "monto_neto_proveedor": neto,
-                "estado_transferencia": pago_prov.estado_transferencia,
-                "fecha_pago": pago.fecha_pago.isoformat() if pago.fecha_pago else None,
-                "fecha_transferencia": pago_prov.fecha_transferencia.isoformat() if pago_prov.fecha_transferencia else None,
-            })
+            pagos_lista.append(
+                {
+                    "id_pago_prov": pago_prov.id_pago_prov,
+                    "id_pago": pago_prov.id_pago,
+                    "referencia_transaccion": pago.referencia_transaccion,
+                    "id_plan_viaje": plan.id_plan_viaje,
+                    "codigo_plan": f"PLAN-{plan.id_plan_viaje:04d}",
+                    "nombre_plan": plan.nombre_plan,
+                    "monto_subtotal": subtotal,
+                    "comision_plataforma": comision,
+                    "monto_neto_proveedor": neto,
+                    "estado_transferencia": pago_prov.estado_transferencia,
+                    "fecha_pago": pago.fecha_pago.isoformat() if pago.fecha_pago else None,
+                    "fecha_transferencia": pago_prov.fecha_transferencia.isoformat()
+                    if pago_prov.fecha_transferencia
+                    else None,
+                }
+            )
 
         return {
             "resumen": {

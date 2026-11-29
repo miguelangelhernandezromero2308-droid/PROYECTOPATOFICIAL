@@ -13,13 +13,17 @@ class TrayectoService:
     @staticmethod
     def crear_trayecto(db: Session, data: TrayectoCreate):
         if data.id_origen == data.id_destino:
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Origen y destino no pueden ser iguales.")
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST, detail="Origen y destino no pueden ser iguales."
+            )
 
         origen = db.get(Ubicacion, data.id_origen)
         destino = db.get(Ubicacion, data.id_destino)
 
         if not origen or not destino:
-            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ubicación de origen o destino no encontrada.")
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND, detail="Ubicación de origen o destino no encontrada."
+            )
 
         distancia = calcular_distancia_km(origen.latitud, origen.longitud, destino.latitud, destino.longitud)
         if distancia is None:
@@ -50,7 +54,9 @@ class TrayectoService:
         nuevo_destino = data.id_destino or trayecto.id_destino
 
         if nuevo_origen == nuevo_destino:
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Origen y destino no pueden ser iguales.")
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST, detail="Origen y destino no pueden ser iguales."
+            )
 
         if data.id_origen or data.id_destino:
             origen_db = db.get(Ubicacion, nuevo_origen)
@@ -62,7 +68,9 @@ class TrayectoService:
                     detail="Ubicación de origen o destino no encontrada.",
                 )
 
-            distancia = calcular_distancia_km(origen_db.latitud, origen_db.longitud, destino_db.latitud, destino_db.longitud)
+            distancia = calcular_distancia_km(
+                origen_db.latitud, origen_db.longitud, destino_db.latitud, destino_db.longitud
+            )
             if distancia is None:
                 raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="No se pudo calcular la distancia.")
 

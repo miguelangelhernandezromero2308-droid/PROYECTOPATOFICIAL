@@ -4,6 +4,7 @@ Con el sistema encendido:
     locust -f tests/locustfile.py --host http://localhost:8000
 Abrir http://localhost:8089 y escribir usuarios y velocidad.
 """
+
 from locust import HttpUser, task, between
 
 

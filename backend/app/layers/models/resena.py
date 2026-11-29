@@ -3,10 +3,12 @@ from enum import Enum
 from typing import Optional
 from sqlmodel import Field, SQLModel
 
+
 class EstadoResena(str, Enum):
     ACTIVA = "ACTIVA"
     OCULTA = "OCULTA"
     REPORTADA = "REPORTADA"
+
 
 class Resena(SQLModel, table=True):
     __tablename__ = "resenas"
@@ -22,19 +24,23 @@ class Resena(SQLModel, table=True):
     respuesta_proveedor: Optional[str] = Field(default=None, max_length=1000)
     fecha_respuesta: Optional[datetime] = None
 
+
 class ResenaCreate(SQLModel):
     id_usu: int
     id_servicio: int
     clf_general: float
     comentario: Optional[str] = None
 
+
 class ResenaUpdate(SQLModel):
     clf_general: Optional[float] = None
     comentario: Optional[str] = None
     estado: Optional[str] = None
 
+
 class ResenaResponder(SQLModel):
     respuesta_proveedor: str
+
 
 class ResenaResponse(SQLModel):
     id_resena: int
@@ -46,6 +52,7 @@ class ResenaResponse(SQLModel):
     estado: str
     respuesta_proveedor: Optional[str] = None
     fecha_respuesta: Optional[datetime] = None
+
 
 class ResenaServicioCreate(SQLModel):
     id_servicio: int

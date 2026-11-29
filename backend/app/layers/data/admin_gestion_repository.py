@@ -6,7 +6,6 @@ from app.layers.models.proveedor import Proveedor
 
 
 class AdminGestionRepository:
-
     @staticmethod
     def listar_documentos(
         db: Session,
@@ -32,9 +31,7 @@ class AdminGestionRepository:
         return BaseRepository.actualizar(db, doc, commit=commit)
 
     @staticmethod
-    def listar_proveedores(
-        db: Session, estado: Optional[str] = None
-    ) -> List[Proveedor]:
+    def listar_proveedores(db: Session, estado: Optional[str] = None) -> List[Proveedor]:
         stmt = select(Proveedor)
         if estado:
             stmt = stmt.where(Proveedor.estado == estado.strip().upper())

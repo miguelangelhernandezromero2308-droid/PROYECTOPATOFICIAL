@@ -1,6 +1,7 @@
 from typing import Optional
 from sqlmodel import Field, SQLModel
 
+
 class ServicioRecreacion(SQLModel, table=True):
     __tablename__ = "servicio_recreacion"
     id_rec: Optional[int] = Field(default=None, primary_key=True)
@@ -11,6 +12,7 @@ class ServicioRecreacion(SQLModel, table=True):
     vlr_persona: float = Field(default=0.0)
     capacidad: Optional[int] = None
     es_evento_local: bool = Field(default=False)
+
 
 class RecreacionCreate(SQLModel):
     nombre: str
@@ -24,6 +26,7 @@ class RecreacionCreate(SQLModel):
     vlr_persona: float = 0.0
     capacidad: Optional[int] = None
     es_evento_local: bool = False
+
 
 class RecreacionUpdate(SQLModel):
     nombre: Optional[str] = None

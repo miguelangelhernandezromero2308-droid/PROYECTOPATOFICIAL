@@ -3,6 +3,7 @@ from sqlmodel import Session, select
 from app.layers.data.base_repository import BaseRepository
 from app.layers.models.detalle_resena import DetalleResena
 
+
 class DetalleResenaRepository:
     @staticmethod
     def obtener_por_id(db: Session, id_detalle: int) -> Optional[DetalleResena]:

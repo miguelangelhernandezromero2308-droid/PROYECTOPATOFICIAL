@@ -4,7 +4,6 @@ from app.layers.models.plan_viaje import PlanViaje
 
 
 class PagoProveedorRepository:
-
     @staticmethod
     def listar_por_proveedor(db: Session, id_prov: int):
         statement = (

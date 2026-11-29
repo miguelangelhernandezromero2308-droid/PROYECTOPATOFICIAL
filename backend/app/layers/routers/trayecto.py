@@ -8,17 +8,21 @@ from app.layers.models.trayecto import TrayectoCreate, TrayectoUpdate, TrayectoR
 
 router = APIRouter(prefix="/trayectos", tags=["Trayectos y Rutas"])
 
+
 @router.post("/", response_model=TrayectoResponse, status_code=201, dependencies=[Depends(require_role(2))])
 def crear_trayecto(data: TrayectoCreate, db: Session = Depends(get_session)):
     return TrayectoService.crear_trayecto(db, data)
+
 
 @router.get("/", response_model=List[TrayectoResponse])
 def listar_trayectos(db: Session = Depends(get_session)):
     return TrayectoService.listar_trayectos(db)
 
+
 @router.put("/{id_tray}", response_model=TrayectoResponse, dependencies=[Depends(require_role(2))])
 def actualizar_trayecto(id_tray: int, data: TrayectoUpdate, db: Session = Depends(get_session)):
     return TrayectoService.actualizar_trayecto(db, id_tray, data)
+
 
 @router.delete("/{id_tray}", dependencies=[Depends(require_role(2))])
 def eliminar_trayecto(id_tray: int, db: Session = Depends(get_session)):

@@ -13,19 +13,15 @@ from app.layers.data.user_repository import UserRepository
 # Esquema OAuth2
 # ==========================================
 
-oauth2_scheme = OAuth2PasswordBearer(
-    tokenUrl="/auth/login"
-)
+oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/auth/login")
 
 
 # ==========================================
 # Obtener usuario autenticado
 # ==========================================
 
-def get_current_user(
-    token: str = Depends(oauth2_scheme),
-    db: Session = Depends(get_session)
-) -> User:
+
+def get_current_user(token: str = Depends(oauth2_scheme), db: Session = Depends(get_session)) -> User:
 
     credenciales_exception = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
@@ -34,12 +30,7 @@ def get_current_user(
     )
 
     try:
-
-        payload = jwt.decode(
-            token,
-            settings.SECRET_KEY,
-            algorithms=[settings.ALGORITHM]
-        )
+        payload = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
 
         user_id = payload.get("sub")
 
@@ -49,19 +40,12 @@ def get_current_user(
     except JWTError:
         raise credenciales_exception
 
-    usuario = UserRepository.obtener_por_id(
-        db,
-        int(user_id)
-    )
+    usuario = UserRepository.obtener_por_id(db, int(user_id))
 
     if usuario is None:
         raise credenciales_exception
 
     if not usuario.activo:
-
-        raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN,
-            detail="El usuario se encuentra inactivo."
-        )
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="El usuario se encuentra inactivo.")
 
     return usuario

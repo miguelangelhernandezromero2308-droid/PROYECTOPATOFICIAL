@@ -20,23 +20,19 @@ def obtener_mi_resena(id_servicio: int, db: Session = Depends(get_session), usua
 
 
 @router.post("/", status_code=status.HTTP_201_CREATED)
-def guardar_resena(data: ResenaServicioCreate, db: Session = Depends(get_session), usuario: User = Depends(get_current_user)):
+def guardar_resena(
+    data: ResenaServicioCreate, db: Session = Depends(get_session), usuario: User = Depends(get_current_user)
+):
     return ResenaService.guardar_resena(db, data, usuario)
 
 
 @router.get("/mis-servicios", dependencies=[Depends(require_role(3))])
-def listar_resenas_proveedor(
-    db: Session = Depends(get_session),
-    usuario: User = Depends(get_current_user)
-):
+def listar_resenas_proveedor(db: Session = Depends(get_session), usuario: User = Depends(get_current_user)):
     return ResenaService.listar_para_proveedor(db, usuario)
 
 
 @router.patch("/{id_resena}/responder", dependencies=[Depends(require_role(3))])
 def responder_resena(
-    id_resena: int,
-    data: ResenaResponder,
-    db: Session = Depends(get_session),
-    usuario: User = Depends(get_current_user)
+    id_resena: int, data: ResenaResponder, db: Session = Depends(get_session), usuario: User = Depends(get_current_user)
 ):
     return ResenaService.responder_resena(db, id_resena, data, usuario)

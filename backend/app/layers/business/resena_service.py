@@ -10,7 +10,6 @@ from app.layers.models.servicio import Servicio
 
 
 class ResenaService:
-
     @staticmethod
     def _validar_servicio(db: Session, id_servicio: int):
         servicio = db.get(Servicio, id_servicio)
@@ -29,15 +28,17 @@ class ResenaService:
         suma = 0
         for resena, nombre, apellido in filas:
             suma += resena.clf_general
-            resenas.append({
-                "id_resena": resena.id_resena,
-                "usuario": f"{nombre} {apellido[:1]}.",
-                "clf_general": resena.clf_general,
-                "comentario": resena.comentario,
-                "fecha_resena": resena.fecha_resena,
-                "respuesta_proveedor": resena.respuesta_proveedor,
-                "fecha_respuesta": resena.fecha_respuesta
-            })
+            resenas.append(
+                {
+                    "id_resena": resena.id_resena,
+                    "usuario": f"{nombre} {apellido[:1]}.",
+                    "clf_general": resena.clf_general,
+                    "comentario": resena.comentario,
+                    "fecha_resena": resena.fecha_resena,
+                    "respuesta_proveedor": resena.respuesta_proveedor,
+                    "fecha_respuesta": resena.fecha_respuesta,
+                }
+            )
 
         total = len(resenas)
         promedio = round(suma / total, 1) if total else 0
@@ -53,11 +54,21 @@ class ResenaService:
         ResenaService._validar_servicio(db, data.id_servicio)
 
         if data.clf_general < 1 or data.clf_general > 5:
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="La calificación debe estar entre 1 y 5 estrellas.")
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST, detail="La calificación debe estar entre 1 y 5 estrellas."
+            )
 
         comentario = (data.comentario or "").strip()
+        # Calificar solo con estrellas (sin texto) es válido; si se escribe texto, debe ser descriptivo.
+        if data.comentario and len(comentario) < 20:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Tu reseña debe contener al menos 20 caracteres descriptivos.",
+            )
         if len(comentario) > 1000:
-            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="El comentario no puede superar los 1000 caracteres.")
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST, detail="El comentario no puede superar los 1000 caracteres."
+            )
 
         existente = ResenaRepository.obtener_por_usuario_servicio(db, usuario.id_usu, data.id_servicio)
 
@@ -74,7 +85,7 @@ class ResenaService:
             id_usu=usuario.id_usu,
             id_servicio=data.id_servicio,
             clf_general=float(data.clf_general),
-            comentario=comentario or None
+            comentario=comentario or None,
         )
         ResenaRepository.guardar(db, nueva)
         return {"mensaje": "¡Gracias por tu reseña!"}
@@ -91,20 +102,22 @@ class ResenaService:
         resultado = []
         for resena, servicio, autor in filas:
             detalles = DetalleResenaRepository.obtener_por_resena(db, resena.id_resena)
-            resultado.append({
-                "id_resena": resena.id_resena,
-                "id_usu": resena.id_usu,
-                "id_servicio": resena.id_servicio,
-                "servicio_nombre": servicio.nombre,
-                "cliente_nombre": f"{autor.nombre} {autor.apellido}".strip(),
-                "clf_general": float(resena.clf_general),
-                "comentario": resena.comentario,
-                "fecha_resena": resena.fecha_resena.isoformat() if resena.fecha_resena else None,
-                "estado": resena.estado,
-                "respuesta_proveedor": resena.respuesta_proveedor,
-                "fecha_respuesta": resena.fecha_respuesta.isoformat() if resena.fecha_respuesta else None,
-                "criterios": [d.model_dump() for d in detalles],
-            })
+            resultado.append(
+                {
+                    "id_resena": resena.id_resena,
+                    "id_usu": resena.id_usu,
+                    "id_servicio": resena.id_servicio,
+                    "servicio_nombre": servicio.nombre,
+                    "cliente_nombre": f"{autor.nombre} {autor.apellido}".strip(),
+                    "clf_general": float(resena.clf_general),
+                    "comentario": resena.comentario,
+                    "fecha_resena": resena.fecha_resena.isoformat() if resena.fecha_resena else None,
+                    "estado": resena.estado,
+                    "respuesta_proveedor": resena.respuesta_proveedor,
+                    "fecha_respuesta": resena.fecha_respuesta.isoformat() if resena.fecha_respuesta else None,
+                    "criterios": [d.model_dump() for d in detalles],
+                }
+            )
         return resultado
 
     @staticmethod

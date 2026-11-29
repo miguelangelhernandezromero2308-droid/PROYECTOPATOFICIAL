@@ -3,6 +3,7 @@ from sqlmodel import Session, select
 from app.layers.models.ubicacion import Ubicacion
 from app.layers.data.base_repository import BaseRepository
 
+
 class UbicacionRepository:
     @staticmethod
     def obtener_todas(db: Session) -> List[Ubicacion]:

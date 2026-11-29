@@ -1,10 +1,13 @@
 from sqlmodel import Session, select
 from app.layers.models.plan_viaje import PlanViaje, DetPlanViaje
 
+
 class PlanViajeRepository:
     @staticmethod
     def crear_plan(db: Session, plan: PlanViaje) -> PlanViaje:
-        db.add(plan); db.commit(); db.refresh(plan)
+        db.add(plan)
+        db.commit()
+        db.refresh(plan)
         return plan
 
     @staticmethod
@@ -17,26 +20,34 @@ class PlanViajeRepository:
 
     @staticmethod
     def agregar_detalle(db: Session, detalle: DetPlanViaje) -> DetPlanViaje:
-        db.add(detalle); db.commit(); db.refresh(detalle)
+        db.add(detalle)
+        db.commit()
+        db.refresh(detalle)
         return detalle
 
     @staticmethod
     def actualizar_detalle(db: Session, detalle: DetPlanViaje) -> DetPlanViaje:
-        db.add(detalle); db.commit(); db.refresh(detalle)
+        db.add(detalle)
+        db.commit()
+        db.refresh(detalle)
         return detalle
 
     @staticmethod
     def eliminar_detalle(db: Session, detalle: DetPlanViaje):
-        db.delete(detalle); db.commit()
+        db.delete(detalle)
+        db.commit()
 
     @staticmethod
     def actualizar_plan(db: Session, plan: PlanViaje):
-        db.add(plan); db.commit(); db.refresh(plan)
+        db.add(plan)
+        db.commit()
+        db.refresh(plan)
         return plan
 
     @staticmethod
     def eliminar_plan(db: Session, plan: PlanViaje):
-        db.delete(plan); db.commit()
+        db.delete(plan)
+        db.commit()
 
     @staticmethod
     def obtener_detalles(db: Session, id_plan: int):

@@ -13,9 +13,7 @@ class AuditoriaRol(SQLModel, table=True):
     rol_anterior: int
     rol_nuevo: int
     motivo: Optional[str] = Field(default=None, max_length=255)
-    fecha_cambio: datetime = Field(
-        default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None)
-    )
+    fecha_cambio: datetime = Field(default_factory=lambda: datetime.now(timezone.utc).replace(tzinfo=None))
 
 
 class AdminUsuarioResponse(SQLModel):

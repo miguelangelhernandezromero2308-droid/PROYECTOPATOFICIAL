@@ -41,9 +41,7 @@ def listar_documentos_admin(
     estado: Optional[str] = Query(default=None),
     db: Session = Depends(get_session),
 ):
-    return DocumentoService.listar_documentos_admin(
-        db, id_sp=id_sp, id_usu=id_usu, estado=estado
-    )
+    return DocumentoService.listar_documentos_admin(db, id_sp=id_sp, id_usu=id_usu, estado=estado)
 
 
 @router.put("/{id_doc}/estado", response_model=Documento, dependencies=[Depends(require_role(2))])

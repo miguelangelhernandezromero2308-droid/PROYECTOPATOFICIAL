@@ -4,8 +4,8 @@ from app.layers.models.servicio import Servicio, ServicioHospedaje
 from sqlalchemy import or_
 from app.layers.models.proveedor import Proveedor
 
+
 class ServicioRepository:
-    
     @staticmethod
     def crear_servicio_base(db: Session, servicio: Servicio) -> Servicio:
         db.add(servicio)
@@ -14,16 +14,12 @@ class ServicioRepository:
         return servicio
 
     @staticmethod
-    def obtener_todos_los_servicios(db: Session) -> List[Servicio]:
-        return db.exec(select(Servicio).where(Servicio.activo == True)).all()
-    
-    @staticmethod
     def agregar_espacio(db: Session, espacio: ServicioHospedaje) -> ServicioHospedaje:
         db.add(espacio)
         db.commit()
         db.refresh(espacio)
         return espacio
-        
+
     @staticmethod
     def obtener_hoteles(db: Session) -> List[Servicio]:
         return db.exec(select(Servicio).where(Servicio.id_tp_serv == 1, Servicio.activo == True)).all()
@@ -56,16 +52,13 @@ class ServicioRepository:
 
     @staticmethod
     def obtener_servicios_por_proveedor(db: Session, id_prov: int) -> List[Servicio]:
-        return db.exec(
-            select(Servicio).where(Servicio.id_prov == id_prov, Servicio.activo == True)
-        ).all()
+        return db.exec(select(Servicio).where(Servicio.id_prov == id_prov, Servicio.activo == True)).all()
 
     @staticmethod
     def obtener_todos_los_servicios(db: Session) -> List[Servicio]:
         activos = select(Proveedor.id_prov).where(Proveedor.estado == "ACTIVO")
         return db.exec(
             select(Servicio).where(
-                Servicio.activo == True,
-                or_(Servicio.id_prov == None, Servicio.id_prov.in_(activos))
+                Servicio.activo == True, or_(Servicio.id_prov == None, Servicio.id_prov.in_(activos))
             )
         ).all()

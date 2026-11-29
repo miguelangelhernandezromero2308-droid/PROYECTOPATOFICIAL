@@ -2,6 +2,7 @@ from typing import List, Optional
 from sqlmodel import Session, select
 from app.layers.models.departamento import Departamento
 
+
 class DepartamentoRepository:
     @staticmethod
     def obtener_todos(db: Session) -> List[Departamento]:

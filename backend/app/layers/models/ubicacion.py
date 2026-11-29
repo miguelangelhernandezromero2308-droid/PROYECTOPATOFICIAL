@@ -2,9 +2,10 @@ from typing import Optional
 from decimal import Decimal
 from sqlmodel import Field, SQLModel
 
+
 class Ubicacion(SQLModel, table=True):
     __tablename__ = "ubicacion"
-    
+
     id_ubi: Optional[int] = Field(default=None, primary_key=True)
     direccion: str
     barrio: Optional[str] = None
@@ -15,6 +16,7 @@ class Ubicacion(SQLModel, table=True):
     id_cdad: Optional[int] = None
     activo: bool = Field(default=True)
 
+
 class UbicacionCreate(SQLModel):
     direccion: str
     barrio: Optional[str] = None
@@ -23,6 +25,7 @@ class UbicacionCreate(SQLModel):
     longitud: Optional[Decimal] = None
     descripcion: Optional[str] = None
     id_cdad: int
+
 
 class UbicacionUpdate(SQLModel):
     direccion: Optional[str] = None
@@ -33,8 +36,10 @@ class UbicacionUpdate(SQLModel):
     descripcion: Optional[str] = None
     id_cdad: Optional[int] = None
 
+
 class UbicacionResponse(Ubicacion):
     pass
+
 
 # Agrega esta clase al final del archivo:
 class UbicacionLibreCreate(SQLModel):

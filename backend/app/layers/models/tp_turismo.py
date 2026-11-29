@@ -1,6 +1,7 @@
 from typing import Optional
 from sqlmodel import Field, SQLModel
 
+
 class TpTurismo(SQLModel, table=True):
     __tablename__ = "tp_turismo"
 

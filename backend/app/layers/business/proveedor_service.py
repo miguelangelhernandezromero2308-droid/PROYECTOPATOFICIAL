@@ -10,6 +10,7 @@ from app.layers.models.tp_servicio import TpServicio
 
 ESTADOS_PROVEEDOR_VALIDOS = {"ACTIVO", "INACTIVO", "SUSPENDIDO"}
 
+
 class ProveedorService:
     @staticmethod
     def obtener_todos(db: Session, estado: Optional[str] = None):

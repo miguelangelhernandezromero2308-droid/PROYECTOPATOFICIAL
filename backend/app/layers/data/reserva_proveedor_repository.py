@@ -5,7 +5,6 @@ from app.layers.models.servicio import Servicio
 
 
 class ReservaProveedorRepository:
-
     @staticmethod
     def listar_reservas_por_proveedor(db: Session, id_prov: int):
         statement = (

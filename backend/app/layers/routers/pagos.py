@@ -12,6 +12,7 @@ Qué hace distinto al original:
     `pago_proveedor` (de ahí lee el panel financiero del proveedor).
   - Todo en una sola transacción: si algo falla, no queda nada a medias.
 """
+
 import uuid
 from collections import defaultdict
 from datetime import datetime
@@ -51,9 +52,7 @@ def _plan_del_usuario(db: Session, id_plan: int, usuario: User) -> PlanViaje:
 
 
 def _detalles(db: Session, id_plan: int):
-    return db.exec(
-        select(DetPlanViaje).where(DetPlanViaje.id_plan_viaje == id_plan)
-    ).all()
+    return db.exec(select(DetPlanViaje).where(DetPlanViaje.id_plan_viaje == id_plan)).all()
 
 
 # ------------------------------------------------------------------
@@ -62,10 +61,7 @@ def _detalles(db: Session, id_plan: int):
 @router.get("/metodos")
 def listar_metodos_pago(db: Session = Depends(get_session)):
     metodos = db.exec(select(MetodoPago).order_by(MetodoPago.id_met_pago)).all()
-    return [
-        {"id_met_pago": m.id_met_pago, "nombre": m.nombre, "descripcion": m.descripcion}
-        for m in metodos
-    ]
+    return [{"id_met_pago": m.id_met_pago, "nombre": m.nombre, "descripcion": m.descripcion} for m in metodos]
 
 
 # ------------------------------------------------------------------
@@ -90,14 +86,16 @@ def obtener_resumen_plan(
                 nombre = serv.nombre
         subtotal = Decimal(d.subtotal_calculado or 0)
         total += subtotal
-        servicios.append({
-            "id_det_plan": d.id_det_plan,
-            "nombre": nombre,
-            "tipo": d.tipo_item,
-            "cantidad": d.cantidad,
-            "fecha_servicio": d.fecha_servicio.isoformat(),
-            "precio": float(subtotal),
-        })
+        servicios.append(
+            {
+                "id_det_plan": d.id_det_plan,
+                "nombre": nombre,
+                "tipo": d.tipo_item,
+                "cantidad": d.cantidad,
+                "fecha_servicio": d.fecha_servicio.isoformat(),
+                "precio": float(subtotal),
+            }
+        )
 
     return {
         "id_plan_viaje": plan.id_plan_viaje,
@@ -163,14 +161,16 @@ def procesar_pago(
 
         for id_prov, subtotal in por_proveedor.items():
             comision = (subtotal * COMISION_PLATAFORMA).quantize(CENTAVOS, rounding=ROUND_HALF_UP)
-            db.add(PagoProveedor(
-                id_pago=pago.id_pago,
-                id_prov=id_prov,
-                monto_subtotal=subtotal,
-                comision_plataforma=comision,
-                monto_neto_proveedor=subtotal - comision,
-                estado_transferencia="PENDIENTE",
-            ))
+            db.add(
+                PagoProveedor(
+                    id_pago=pago.id_pago,
+                    id_prov=id_prov,
+                    monto_subtotal=subtotal,
+                    comision_plataforma=comision,
+                    monto_neto_proveedor=subtotal - comision,
+                    estado_transferencia="PENDIENTE",
+                )
+            )
 
         plan.estado = "RESERVADO"
         db.add(plan)

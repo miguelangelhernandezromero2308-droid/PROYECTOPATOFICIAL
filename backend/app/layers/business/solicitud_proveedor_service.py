@@ -1,6 +1,5 @@
 from fastapi import HTTPException, status
 from sqlalchemy.exc import IntegrityError
-from sqlmodel import Session
 from sqlmodel import Session, select
 from app.layers.data.solicitud_proveedor_repository import SolicitudProveedorRepository
 from app.layers.data.proveedor_repository import ProveedorRepository
@@ -16,7 +15,6 @@ from app.layers.models.auth import User
 
 
 class SolicitudProveedorService:
-
     @staticmethod
     def crear_solicitud(db: Session, data: SolicitudProveedorCreate, usuario_actual: User):
         if usuario_actual.id_rol == 3:
@@ -112,12 +110,17 @@ class SolicitudProveedorService:
                     proveedor = ProveedorRepository.crear(
                         db, Proveedor(id_usu=solicitud.id_usu, id_sp=solicitud.id_sp, estado="ACTIVO"), commit=False
                     )
-                ya = {p.id_tp_serv for p in db.exec(
-                    select(ProveedorTpServicio).where(ProveedorTpServicio.id_prov == proveedor.id_prov)).all()}
+                ya = {
+                    p.id_tp_serv
+                    for p in db.exec(
+                        select(ProveedorTpServicio).where(ProveedorTpServicio.id_prov == proveedor.id_prov)
+                    ).all()
+                }
                 for serv in SolicitudProveedorRepository.obtener_servicios_de_solicitud(db, solicitud.id_sp):
                     if serv.id_tp_serv not in ya:
                         ProveedorRepository.agregar_servicio_autorizado(
-                            db, ProveedorTpServicio(id_prov=proveedor.id_prov, id_tp_serv=serv.id_tp_serv), commit=False)
+                            db, ProveedorTpServicio(id_prov=proveedor.id_prov, id_tp_serv=serv.id_tp_serv), commit=False
+                        )
                 usuario.id_rol = 3
             else:  # RECHAZADA (también revoca una aprobación anterior)
                 if proveedor:
@@ -136,7 +139,7 @@ class SolicitudProveedorService:
             raise HTTPException(status_code=500, detail="Error al procesar la revisión de la solicitud.")
 
         return {"mensaje": f"Solicitud {data.estado} exitosamente."}
-    
+
     @staticmethod
     def listar_todas(db: Session):
         return SolicitudProveedorRepository.obtener_todas(db)

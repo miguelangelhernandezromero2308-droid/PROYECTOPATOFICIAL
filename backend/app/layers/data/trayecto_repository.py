@@ -3,6 +3,7 @@ from sqlmodel import Session, select
 from app.layers.models.trayecto import Trayecto
 from app.layers.data.base_repository import BaseRepository
 
+
 class TrayectoRepository:
     @staticmethod
     def obtener_todos(db: Session) -> List[Trayecto]:

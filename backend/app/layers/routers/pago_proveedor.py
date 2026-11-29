@@ -9,8 +9,5 @@ router = APIRouter(prefix="/proveedor/pagos", tags=["Flujo del Proveedor - Finan
 
 
 @router.get("/", dependencies=[Depends(require_role(3))])
-def listar_mis_pagos(
-    db: Session = Depends(get_session),
-    usuario: User = Depends(get_current_user)
-):
+def listar_mis_pagos(db: Session = Depends(get_session), usuario: User = Depends(get_current_user)):
     return PagoProveedorService.obtener_mis_pagos(db, usuario)

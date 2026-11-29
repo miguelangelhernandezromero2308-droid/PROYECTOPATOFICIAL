@@ -8,11 +8,8 @@ geolocator = Nominatim(user_agent="pat_turismo_app")
 
 
 def obtener_coordenadas_exactas(
-    nombre: str,
-    direccion: Optional[str],
-    ciudad: str
+    nombre: str, direccion: Optional[str], ciudad: str
 ) -> Tuple[Optional[float], Optional[float]]:
-
     """
     Busca las coordenadas de la forma más precisa posible.
     """
@@ -21,47 +18,28 @@ def obtener_coordenadas_exactas(
 
     # 1. Nombre + Dirección + Ciudad
     if direccion:
-        consultas.append(
-            f"{nombre}, {direccion},  Colombia"
-        )
+        consultas.append(f"{nombre}, {direccion},  Colombia")
 
     # 2. Dirección + Ciudad
     if direccion:
-        consultas.append(
-            f"{direccion}, Colombia"
-        )
+        consultas.append(f"{direccion}, Colombia")
 
     # 3. Nombre + Ciudad
-    consultas.append(
-        f"{nombre},  Colombia"
-    )
+    consultas.append(f"{nombre},  Colombia")
 
     # 4. Solo Dirección
     if direccion:
-        consultas.append(
-            f"{direccion}, Colombia"
-        )
+        consultas.append(f"{direccion}, Colombia")
 
     # 5. Solo Nombre
-    consultas.append(
-        f"{nombre}, Colombia"
-    )
+    consultas.append(f"{nombre}, Colombia")
 
     try:
-
         for consulta in consultas:
-
-            location = geolocator.geocode(
-                consulta,
-                addressdetails=True
-            )
+            location = geolocator.geocode(consulta, addressdetails=True)
 
             if location:
-
-                return (
-                    round(location.latitude, 8),
-                    round(location.longitude, 8)
-                )
+                return (round(location.latitude, 8), round(location.longitude, 8))
 
             # OpenStreetMap recomienda no hacer consultas muy seguidas
             time.sleep(1)
@@ -69,19 +47,15 @@ def obtener_coordenadas_exactas(
         return None, None
 
     except Exception as e:
-
-        print(
-            f"Error obteniendo coordenadas: {e}"
-        )
+        print(f"Error obteniendo coordenadas: {e}")
 
         return None, None
 
-import re
-import unicodedata
 
 def _norm(t: str) -> str:
     sin = unicodedata.normalize("NFD", t or "").encode("ascii", "ignore").decode()
     return sin.lower().strip()
+
 
 def _variantes(texto: str):
     t = " ".join((texto or "").split())
@@ -93,11 +67,14 @@ def _variantes(texto: str):
         variantes.append(sin_signo)
     return variantes
 
+
 def _a_lugar(loc) -> dict:
     address = loc.raw.get("address", {})
-    ciudades = [address.get(k) for k in
-                ("city", "town", "village", "municipality", "county", "state_district", "state")
-                if address.get(k)]
+    ciudades = [
+        address.get(k)
+        for k in ("city", "town", "village", "municipality", "county", "state_district", "state")
+        if address.get(k)
+    ]
     barrio = address.get("neighbourhood") or address.get("suburb") or address.get("quarter")
     return {
         "latitud": round(loc.latitude, 8),
@@ -108,14 +85,14 @@ def _a_lugar(loc) -> dict:
         "barrio": barrio,
     }
 
+
 def buscar_lugar(texto: str) -> Optional[dict]:
     """Devuelve el mejor resultado + 'alternativas' (hasta 4 más)."""
     resultados, vistos = [], set()
     for consulta in _variantes(texto):
         try:
             encontrados = geolocator.geocode(
-                consulta, addressdetails=True, country_codes="co",
-                language="es", timeout=10, exactly_one=False, limit=5
+                consulta, addressdetails=True, country_codes="co", language="es", timeout=10, exactly_one=False, limit=5
             )
         except Exception as e:
             print(f"Error buscando lugar: {e}")
@@ -136,9 +113,9 @@ def buscar_lugar(texto: str) -> Optional[dict]:
     partes = [p.strip() for p in texto.split(",") if p.strip()]
     if len(partes) > 1:
         pista = _norm(partes[-1])
-        resultados.sort(key=lambda l: 0 if pista in _norm(l.address) else 1)
+        resultados.sort(key=lambda lug: 0 if pista in _norm(lug.address) else 1)
 
-    lugares = [_a_lugar(l) for l in resultados]
+    lugares = [_a_lugar(lug) for lug in resultados]
     principal = lugares[0]
     principal["alternativas"] = lugares[1:]
     return principal

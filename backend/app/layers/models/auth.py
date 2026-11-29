@@ -9,30 +9,22 @@ from sqlmodel import Field, SQLModel
 # MODELO DE BASE DE DATOS
 # ======================================================
 
+
 class User(SQLModel, table=True):
     __tablename__ = "usuario"
 
-    id_usu: Optional[int] = Field(
-        default=None,
-        primary_key=True
-    )
+    id_usu: Optional[int] = Field(default=None, primary_key=True)
 
     nombre: str
     apellido: str
 
-    email: str = Field(
-        index=True
-    )
+    email: str = Field(index=True)
 
     password_hash: str
 
-    id_rol: int = Field(
-        default=1
-    )
+    id_rol: int = Field(default=1)
 
-    activo: bool = Field(
-        default=True
-    )
+    activo: bool = Field(default=True)
 
     token_recuperacion: Optional[str] = None
 
@@ -45,6 +37,7 @@ class User(SQLModel, table=True):
 # DTO CREAR USUARIO
 # ======================================================
 
+
 class UserCreate(SQLModel):
     nombre: str
     apellido: str
@@ -56,6 +49,7 @@ class UserCreate(SQLModel):
 # DTO LOGIN
 # ======================================================
 
+
 class UserLogin(SQLModel):
     email: EmailStr
     password: str
@@ -64,6 +58,7 @@ class UserLogin(SQLModel):
 # ======================================================
 # DTO RESPUESTA
 # ======================================================
+
 
 class UserResponse(SQLModel):
     id_usu: int
@@ -78,6 +73,7 @@ class UserResponse(SQLModel):
 # TOKEN JWT
 # ======================================================
 
+
 class Token(SQLModel):
     access_token: str
     token_type: str
@@ -86,6 +82,7 @@ class Token(SQLModel):
 # ======================================================
 # RECUPERAR CONTRASEÑA
 # ======================================================
+
 
 class ForgotPasswordRequest(SQLModel):
     email: EmailStr
@@ -99,6 +96,7 @@ class ResetPasswordRequest(SQLModel):
 # ======================================================
 # CAMBIAR CONTRASEÑA
 # ======================================================
+
 
 class ChangePasswordRequest(SQLModel):
     current_password: str

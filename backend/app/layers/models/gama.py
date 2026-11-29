@@ -1,6 +1,7 @@
 from typing import Optional
 from sqlmodel import Field, SQLModel
 
+
 class Gama(SQLModel, table=True):
     __tablename__ = "gama"
 

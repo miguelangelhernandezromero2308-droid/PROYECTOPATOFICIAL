@@ -2,6 +2,7 @@ from typing import List
 from sqlmodel import Session, select
 from app.layers.models.documento import Documento
 
+
 class DocumentoRepository:
     @staticmethod
     def crear(db: Session, documento: Documento) -> Documento:

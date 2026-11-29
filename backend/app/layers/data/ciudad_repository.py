@@ -2,6 +2,7 @@ from typing import List, Optional
 from sqlmodel import Session, select
 from app.layers.models.ciudad import Ciudad
 
+
 class CiudadRepository:
     @staticmethod
     def obtener_todas(db: Session) -> List[Ciudad]:

@@ -15,7 +15,6 @@ from app.layers.models.auditoria_rol import (
 
 
 class AdminUsuarioService:
-
     @staticmethod
     def _validar_rol_existe(db: Session, id_rol: int):
         existe = db.execute(
@@ -81,9 +80,7 @@ class AdminUsuarioService:
         return UserRepository.actualizar(db, usuario)
 
     @staticmethod
-    def cambiar_estado(
-        db: Session, id_usu: int, data: AdminCambioEstado, admin_actual: User
-    ) -> User:
+    def cambiar_estado(db: Session, id_usu: int, data: AdminCambioEstado, admin_actual: User) -> User:
         usuario = UserRepository.obtener_por_id(db, id_usu)
         if not usuario:
             raise HTTPException(status_code=404, detail="Usuario no encontrado.")
@@ -98,9 +95,7 @@ class AdminUsuarioService:
         return UserRepository.actualizar(db, usuario)
 
     @staticmethod
-    def cambiar_rol(
-        db: Session, id_usu: int, data: AdminCambioRol, admin_actual: User
-    ) -> User:
+    def cambiar_rol(db: Session, id_usu: int, data: AdminCambioRol, admin_actual: User) -> User:
         usuario = UserRepository.obtener_por_id(db, id_usu)
         if not usuario:
             raise HTTPException(status_code=404, detail="Usuario no encontrado.")

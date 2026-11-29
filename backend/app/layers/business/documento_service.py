@@ -16,9 +16,7 @@ ESTADOS_DOCUMENTO_VALIDOS = {"PENDIENTE", "APROBADO", "RECHAZADO"}
 
 class DocumentoService:
     @staticmethod
-    def subir_documento(
-        db: Session, usuario_actual: User, tipo_doc: str, archivo: UploadFile, id_sp: int = None
-    ):
+    def subir_documento(db: Session, usuario_actual: User, tipo_doc: str, archivo: UploadFile, id_sp: int = None):
         if not archivo.filename.lower().endswith((".pdf", ".jpg", ".png", ".jpeg")):
             raise HTTPException(status_code=400, detail="Solo se permiten archivos PDF o Imágenes.")
 
@@ -51,9 +49,7 @@ class DocumentoService:
         id_usu: Optional[int] = None,
         estado: Optional[str] = None,
     ):
-        return AdminGestionRepository.listar_documentos(
-            db, id_sp=id_sp, id_usu=id_usu, estado=estado
-        )
+        return AdminGestionRepository.listar_documentos(db, id_sp=id_sp, id_usu=id_usu, estado=estado)
 
     @staticmethod
     def revisar_documento(db: Session, id_doc: int, nuevo_estado: str) -> Documento:

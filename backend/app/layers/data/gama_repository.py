@@ -2,6 +2,7 @@ from typing import List, Optional
 from sqlmodel import Session, select
 from app.layers.models.gama import Gama
 
+
 class GamaRepository:
     @staticmethod
     def obtener_todos(db: Session) -> List[Gama]:
